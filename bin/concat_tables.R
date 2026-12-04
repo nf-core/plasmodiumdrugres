@@ -40,12 +40,19 @@ files_to_df <- function(files) {
   if (length(files) == 0) {
     return(tibble())
   }
-  # Keep column types stable-ish; most columns are numeric but we mostly sort on strings.
+  # Read every column as text. Guessing types first turns a header-only file
+  # into character and a data file into double, strips leading zeros (001 -> 1),
+  # and lets an unlisted column clash across files. This script only binds,
+  # selects, and sorts.
   dfs <- lapply(files, function(f) {
     if (!file.exists(f)) {
       stop(sprintf("Input file does not exist: '%s'", f))
     }
-    read_tsv(f, show_col_types = FALSE)
+    read_tsv(
+      f,
+      col_types = cols(.default = col_character()),
+      show_col_types = FALSE
+    )
   })
   bind_rows(dfs)
 }

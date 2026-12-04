@@ -226,6 +226,87 @@ workflow PIPELINE_COMPLETION {
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 //
+// The allele table can be large. Read only the header and require the columns
+// PGEcore needs. Do not validate each row here.
+//
+def alleleTableHeaderErrors(table_path) {
+    def errors = []
+    def header_line = null
+    // file() resolves remote inputs. A java.io.File of the path string does not,
+    // so the test-data URL was opened as a local path and the pipeline test failed.
+    file(table_path).withReader { reader ->
+        def pending = reader.readLine()
+        // Skip a short run of leading blank lines without a while loop.
+        // Nextflow lint rejects while in pipeline scripts.
+        20.times {
+            if (header_line == null && pending != null && pending.trim()) {
+                header_line = pending
+            } else if (header_line == null) {
+                pending = reader.readLine()
+            }
+        }
+    }
+    if (header_line == null) {
+        errors.add("Allele table '${table_path}' has no header.")
+        return errors
+    }
+    def delimiter = header_line.contains('\t') ? '\t' : ','
+    def header = header_line.split(delimiter, -1)*.trim()
+    if (header) {
+        header[0] = header[0].replaceFirst(/^\uFEFF/, '')
+    }
+    def required = ['specimen_name', 'target_name', 'seq', 'reads']
+    def missing = required.findAll { name -> !header.contains(name) }
+    if (missing) {
+        errors.add("Allele table '${table_path}' is missing required columns: ${missing.join(', ')}.")
+    }
+    return errors
+}
+
+//
+// PGEcore rejects a locus unless end - start == 3. Column presence is checked
+// by the loci schema; this catches a span other than 3 before translation runs.
+//
+def lociCodonSpanErrors(loci_path) {
+    def errors = []
+    def lines = file(loci_path).readLines()
+    def header_idx = lines.findIndexOf { line -> line.trim() }
+    if (header_idx < 0) {
+        return errors
+    }
+    def header = lines[header_idx].split('\t', -1)*.trim()
+    def start_idx = header.indexOf('start')
+    def end_idx = header.indexOf('end')
+    def gene_idx = header.indexOf('gene_id')
+    def aa_idx = header.indexOf('aa_position')
+    if (start_idx < 0 || end_idx < 0) {
+        return errors
+    }
+    lines.eachWithIndex { line, idx ->
+        if (idx <= header_idx || !line.trim()) {
+            return
+        }
+        def cols = line.split('\t', -1)
+        if (cols.size() <= Math.max(start_idx, end_idx)) {
+            return
+        }
+        def start = cols[start_idx].trim()
+        def end = cols[end_idx].trim()
+        if (!(start ==~ /-?\d+/ && end ==~ /-?\d+/)) {
+            return
+        }
+        def span = (end as int) - (start as int)
+        if (span != 3) {
+            def label = (gene_idx >= 0 && aa_idx >= 0 && cols.size() > Math.max(gene_idx, aa_idx))
+                ? "${cols[gene_idx].trim()}:${cols[aa_idx].trim()}"
+                : "row ${idx + 1}"
+            errors.add("Locus ${label} in '${loci_path}' must span 3 bases (end - start == 3); end - start = ${span}.")
+        }
+    }
+    return errors
+}
+
+//
 // Check and validate pipeline parameters
 //
 def validateInputParameters() {
@@ -254,6 +335,9 @@ def validateInputParameters() {
         if (params.pmo_population_fields) {
             validation_warnings.add("WARNING: 'pmo_population_fields' set with '--allele_table'. '--pmo_population_fields' is only used for PMO input and will be ignored.")
         }
+        if (file(params.allele_table).exists()) {
+            validation_errors.addAll(alleleTableHeaderErrors(params.allele_table))
+        }
     } else {
         validation_errors.add("Missing required parameter: Either '--pmo' or '--allele_table' must be set, but neither were.")
     }
@@ -272,6 +356,11 @@ def validateInputParameters() {
 
     if (params.loci_groups && !file(params.loci_groups).exists()) {
         validation_errors.add("File not found: 'loci_groups' at path '${params.loci_groups}'.")
+    }
+
+    // PGEcore checks codon span as end - start == 3. JSON schema cannot compare two columns.
+    if (params.loci_of_interest_bed && file(params.loci_of_interest_bed).exists()) {
+        validation_errors.addAll(lociCodonSpanErrors(params.loci_of_interest_bed))
     }
 
     // Print warnings if any

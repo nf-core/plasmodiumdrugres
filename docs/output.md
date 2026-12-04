@@ -86,13 +86,14 @@ In a polyclonal infection it is usually not possible to tell which amino acids c
 
 - `naive` (default): uses specimens with a call at every locus in the group, and infers their haplotypes when only one locus is mixed or when one allele dominates at every locus (its share of reads is above `--naive_multilocus_wsaf_cut_off`, default 0.70). Prevalence and frequency are then calculated from the within-specimen allele proportions (`--naive_mlaf_method wsaf_prop`, default) or presence/absence (`presence_absence`). Implemented in PGEcore as [`multilocus_prevfreq_naive`](https://plasmogenepi.github.io/PGEcore/reference/multilocus_prevfreq_naive.html).
 - `MLBM`: the [MultiLociBiallelicModel](https://www.frontiersin.org/articles/10.3389/fepid.2022.943625/full). Run through a PGEcore wrapper.
-- `FEM`: the [FreqEstimationModel](https://doi.org/10.1186/1475-2875-13-102), a Bayesian model that also reports credible intervals. It needs the average complexity of infection, set with `--fem_coi`. Run through a PGEcore wrapper.
+- `FEM`: the [FreqEstimationModel](https://doi.org/10.1186/1475-2875-13-102), a Bayesian model that also reports credible intervals. It needs the average complexity of infection, set with `--fem_coi`. `--fem_seed` defaults to 1. Run through a PGEcore wrapper. Each population also writes `fem/<prefix>.convergence_summary.tsv`, which records the seed used and run-level convergence diagnostics.
 
 <details markdown="1">
 <summary>Output files</summary>
 
 - `ml_summary.tsv`: Multi-locus haplotype estimates for every population and loci group.
   When `--loci_groups` is omitted, this file is still written but contains only the header row.
+- `fem/<prefix>.convergence_summary.tsv`: Written only when `--mlaf_method` is `FEM`, once per population. Records the seed used and run-level convergence diagnostics. `<prefix>` is the population index when a population assignment is used, otherwise the amino-acid table name.
 
 </details>
 
