@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Added`
 
+- HTML report of quality-control, sanity-check and results plots (`plasmodiumdrugres_report.html` at the top of `--outdir`). Interactive Plotly figures are the default; `--report_interactive false` writes static ggplot PNGs to `figures/`. `--skip_report` omits the report. Locus and haplotype labels use the `gene` column on `sl_summary.tsv` and `ml_summary.tsv` when that column is present, and look names up from the amino-acid calls only when it is absent.
 - When `--loci_of_interest_bed` includes a `gene` column, `sl_summary.tsv` and `ml_summary.tsv` include it after `variant`. Multi-locus values list one gene name per variant-string gene block, separated by `;`, in that same order. A blank `gene` cell uses that row's `gene_id`. If the same `gene_id` has a short name on another row, that name is used. Two different short names for one `gene_id` still stop the run.
 
 ### `Changed`
