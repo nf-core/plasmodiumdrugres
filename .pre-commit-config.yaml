@@ -3,8 +3,11 @@ repos:
     rev: "v3.1.0"
     hooks:
       - id: prettier
+        # Pin Node. Unpinned installs pick the current release, and nodeenv
+        # cannot parse a prerelease such as 27.0.0-alpha.
+        language_version: "22.14.0"
         additional_dependencies:
-          - prettier@3.9.6
+          - prettier@3.9.10
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:

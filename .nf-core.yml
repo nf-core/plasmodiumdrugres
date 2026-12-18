@@ -2,12 +2,13 @@ lint:
   files_exist:
     - assets/multiqc_config.yml
   files_unchanged:
+    - .github/PULL_REQUEST_TEMPLATE.md
     - .gitignore
     - assets/nf-core-plasmodiumdrugres_logo_light.png
     - docs/images/nf-core-plasmodiumdrugres_logo_light.png
     - docs/images/nf-core-plasmodiumdrugres_logo_dark.png
   multiqc_config: false
-nf_core_version: 4.1.0
+nf_core_version: 4.2.2
 repository_type: pipeline
 template:
   author: PlasmoGenEpi

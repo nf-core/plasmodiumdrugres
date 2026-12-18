@@ -5,8 +5,8 @@
                 "CONCAT_TABLES": {
                     "r-base": "4.4.3",
                     "r-dplyr": "1.2.1",
-                    "r-readr": "2.2.0",
-                    "r-optparse": "1.8.2"
+                    "r-optparse": "1.8.2",
+                    "r-readr": "2.2.0"
                 },
                 "ESTIMATE_ALLELE_FREQUENCY_NAIVE": {
                     "r-base": "4.5.3",
@@ -19,14 +19,14 @@
                 "MERGE_TABLES": {
                     "r-base": "4.4.3",
                     "r-dplyr": "1.2.1",
-                    "r-readr": "2.2.0",
-                    "r-optparse": "1.8.2"
+                    "r-optparse": "1.8.2",
+                    "r-readr": "2.2.0"
                 },
                 "TRANSLATE_LOCI_OF_INTEREST": {
-                    "r-base": "4.5.3",
-                    "r-pgecore": "0.2.0",
                     "bioconductor-biostrings": "2.78.0",
-                    "bioconductor-pwalign": "1.6.0"
+                    "bioconductor-pwalign": "1.6.0",
+                    "r-base": "4.5.3",
+                    "r-pgecore": "0.2.0"
                 },
                 "Workflow": {
                     "nf-core/plasmodiumdrugres": "v1.1.0dev"
@@ -58,7 +58,7 @@
                 "loci_of_interest_for_target_for_microhap.tsv.gz:md5,9edf5e426dffd32eb3acbd6d7394671b"
             ]
         ],
-        "timestamp": "2026-10-28T10:47:40.843068",
+        "timestamp": "2026-12-17T05:44:14.517506",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"
@@ -70,8 +70,8 @@
                 "CONCAT_TABLES": {
                     "r-base": "4.4.3",
                     "r-dplyr": "1.2.1",
-                    "r-readr": "2.2.0",
-                    "r-optparse": "1.8.2"
+                    "r-optparse": "1.8.2",
+                    "r-readr": "2.2.0"
                 },
                 "ESTIMATE_ALLELE_FREQUENCY_NAIVE": {
                     "r-base": "4.5.3",
@@ -97,28 +97,28 @@
                 "INDEX_POPULATION_ASSIGNMENT": {
                     "r-base": "4.4.3",
                     "r-dplyr": "1.2.1",
+                    "r-optparse": "1.8.2",
                     "r-readr": "2.2.0",
-                    "r-tibble": "3.3.1",
-                    "r-optparse": "1.8.2"
+                    "r-tibble": "3.3.1"
                 },
                 "MERGE_TABLES": {
                     "r-base": "4.4.3",
                     "r-dplyr": "1.2.1",
-                    "r-readr": "2.2.0",
-                    "r-optparse": "1.8.2"
+                    "r-optparse": "1.8.2",
+                    "r-readr": "2.2.0"
                 },
                 "SPLIT_AA_TABLE_BY_POP": {
                     "r-base": "4.4.3",
                     "r-dplyr": "1.2.1",
+                    "r-optparse": "1.8.2",
                     "r-readr": "2.2.0",
-                    "r-tibble": "3.3.1",
-                    "r-optparse": "1.8.2"
+                    "r-tibble": "3.3.1"
                 },
                 "TRANSLATE_LOCI_OF_INTEREST": {
-                    "r-base": "4.5.3",
-                    "r-pgecore": "0.2.0",
                     "bioconductor-biostrings": "2.78.0",
-                    "bioconductor-pwalign": "1.6.0"
+                    "bioconductor-pwalign": "1.6.0",
+                    "r-base": "4.5.3",
+                    "r-pgecore": "0.2.0"
                 },
                 "Workflow": {
                     "nf-core/plasmodiumdrugres": "v1.1.0dev"
@@ -150,7 +150,7 @@
                 "loci_of_interest_for_target_for_microhap.tsv.gz:md5,9edf5e426dffd32eb3acbd6d7394671b"
             ]
         ],
-        "timestamp": "2026-10-28T10:52:10.558053",
+        "timestamp": "2026-12-17T05:49:16.272839",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"
@@ -162,8 +162,8 @@
                 "CONCAT_TABLES": {
                     "r-base": "4.4.3",
                     "r-dplyr": "1.2.1",
-                    "r-readr": "2.2.0",
-                    "r-optparse": "1.8.2"
+                    "r-optparse": "1.8.2",
+                    "r-readr": "2.2.0"
                 },
                 "ESTIMATE_ALLELE_FREQUENCY_NAIVE": {
                     "r-base": "4.5.3",
@@ -180,14 +180,14 @@
                 "MERGE_TABLES": {
                     "r-base": "4.4.3",
                     "r-dplyr": "1.2.1",
-                    "r-readr": "2.2.0",
-                    "r-optparse": "1.8.2"
+                    "r-optparse": "1.8.2",
+                    "r-readr": "2.2.0"
                 },
                 "TRANSLATE_LOCI_OF_INTEREST": {
-                    "r-base": "4.5.3",
-                    "r-pgecore": "0.2.0",
                     "bioconductor-biostrings": "2.78.0",
-                    "bioconductor-pwalign": "1.6.0"
+                    "bioconductor-pwalign": "1.6.0",
+                    "r-base": "4.5.3",
+                    "r-pgecore": "0.2.0"
                 },
                 "Workflow": {
                     "nf-core/plasmodiumdrugres": "v1.1.0dev"
@@ -219,7 +219,7 @@
                 "loci_of_interest_for_target_for_microhap.tsv.gz:md5,9edf5e426dffd32eb3acbd6d7394671b"
             ]
         ],
-        "timestamp": "2026-10-28T10:46:41.769629",
+        "timestamp": "2026-12-17T05:43:10.429524",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"
